@@ -28,7 +28,7 @@ const statusText = document.getElementById('statusText');
 const voltageValue = document.getElementById('voltageValue');
 
 function getTauMs() {
-    return R * C * 1e-3;
+    return R * C / 1000;
 }
 
 function calculateVoltage(tSeconds, vStart, charging) {
@@ -525,16 +525,25 @@ circuitCanvas.addEventListener('click', function (e) {
     }
 });
 
+function onSliderChange() {
+    const now = performance.now();
+    phaseStartVoltage = currentVoltage;
+    phaseStartTime = now;
+
+    dataPoints = [];
+    dataPoints.push({ t: 0, v: phaseStartVoltage });
+
+    updateUI();
+}
+
 resistanceSlider.addEventListener('input', function () {
     R = parseInt(this.value);
-    const tau = getTauMs();
-    updateUI();
+    onSliderChange();
 });
 
 capacitanceSlider.addEventListener('input', function () {
     C = parseInt(this.value);
-    const tau = getTauMs();
-    updateUI();
+    onSliderChange();
 });
 
 function init() {
