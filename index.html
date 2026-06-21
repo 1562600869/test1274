@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>电容充放电模拟器</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>电容充放电模拟器</h1>
+        <p class="subtitle">RC电路指数变化规律演示</p>
+
+        <div class="main-content">
+            <div class="left-panel">
+                <canvas id="circuitCanvas" width="400" height="300"></canvas>
+                <div class="switch-hint">点击开关切换充放电</div>
+            </div>
+
+            <div class="right-panel">
+                <canvas id="graphCanvas" width="500" height="350"></canvas>
+            </div>
+        </div>
+
+        <div class="controls">
+            <div class="control-group">
+                <label for="resistanceSlider">
+                    电阻 R: <span id="resistanceValue">1000</span> Ω
+                </label>
+                <input type="range" id="resistanceSlider" min="100" max="10000" value="1000" step="100">
+            </div>
+
+            <div class="control-group">
+                <label for="capacitanceSlider">
+                    电容 C: <span id="capacitanceValue">10</span> μF
+                </label>
+                <input type="range" id="capacitanceSlider" min="1" max="100" value="10" step="1">
+            </div>
+
+            <div class="tau-display">
+                <span class="tau-label">时间常数 τ =</span>
+                <span class="tau-value"><span id="tauValue">10</span> ms</span>
+            </div>
+
+            <div class="status">
+                <span class="status-label">状态：</span>
+                <span id="statusText" class="status-text discharging">放电中</span>
+                <span class="voltage-label">电容电压：</span>
+                <span id="voltageValue" class="voltage-value">0.00 V</span>
+            </div>
+        </div>
+
+        <div class="formulas">
+            <div class="formula">
+                <span class="formula-title">充电公式：</span>
+                <span class="formula-content">V<sub>c</sub>(t) = V₀(1 - e<sup>-t/τ</sup>)</span>
+            </div>
+            <div class="formula">
+                <span class="formula-title">放电公式：</span>
+                <span class="formula-content">V<sub>c</sub>(t) = V₀ · e<sup>-t/τ</sup></span>
+            </div>
+            <div class="formula">
+                <span class="formula-title">电源电压：</span>
+                <span class="formula-content">V₀ = 5 V</span>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

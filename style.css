@@ -1,0 +1,248 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+    background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+    min-height: 100vh;
+    padding: 30px 20px;
+    color: #333;
+}
+
+.container {
+    max-width: 1000px;
+    margin: 0 auto;
+    background: #ffffff;
+    border-radius: 16px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    padding: 35px 40px;
+}
+
+h1 {
+    text-align: center;
+    color: #1e3c72;
+    font-size: 32px;
+    margin-bottom: 6px;
+}
+
+.subtitle {
+    text-align: center;
+    color: #666;
+    font-size: 15px;
+    margin-bottom: 30px;
+}
+
+.main-content {
+    display: flex;
+    gap: 30px;
+    margin-bottom: 30px;
+    align-items: flex-start;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.left-panel {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+#circuitCanvas {
+    border: 2px solid #e0e0e0;
+    border-radius: 10px;
+    background: #fafafa;
+    cursor: pointer;
+}
+
+.switch-hint {
+    margin-top: 10px;
+    font-size: 13px;
+    color: #888;
+    text-align: center;
+}
+
+.right-panel {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+#graphCanvas {
+    border: 2px solid #e0e0e0;
+    border-radius: 10px;
+    background: #fafafa;
+}
+
+.controls {
+    background: #f5f7fa;
+    border-radius: 12px;
+    padding: 25px 30px;
+    margin-bottom: 25px;
+}
+
+.control-group {
+    margin-bottom: 20px;
+}
+
+.control-group:last-of-type {
+    margin-bottom: 0;
+}
+
+.control-group label {
+    display: block;
+    font-weight: 600;
+    color: #444;
+    margin-bottom: 8px;
+    font-size: 15px;
+}
+
+.control-group label span {
+    color: #2a5298;
+    font-weight: 700;
+}
+
+input[type="range"] {
+    width: 100%;
+    height: 8px;
+    border-radius: 4px;
+    background: #ddd;
+    outline: none;
+    -webkit-appearance: none;
+    cursor: pointer;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: #2a5298;
+    cursor: pointer;
+    box-shadow: 0 2px 6px rgba(42, 82, 152, 0.4);
+    transition: transform 0.15s ease;
+}
+
+input[type="range"]::-webkit-slider-thumb:hover {
+    transform: scale(1.15);
+}
+
+input[type="range"]::-moz-range-thumb {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: #2a5298;
+    cursor: pointer;
+    border: none;
+    box-shadow: 0 2px 6px rgba(42, 82, 152, 0.4);
+}
+
+.tau-display {
+    margin-top: 20px;
+    padding: 15px 20px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border-radius: 10px;
+    text-align: center;
+    color: white;
+    font-size: 18px;
+}
+
+.tau-label {
+    font-weight: 500;
+    margin-right: 8px;
+}
+
+.tau-value {
+    font-weight: 700;
+    font-size: 22px;
+}
+
+.tau-value span {
+    font-family: "Consolas", "Monaco", monospace;
+}
+
+.status {
+    margin-top: 18px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    align-items: center;
+    justify-content: center;
+    font-size: 15px;
+}
+
+.status-label,
+.voltage-label {
+    color: #555;
+    font-weight: 500;
+}
+
+.status-text {
+    padding: 4px 14px;
+    border-radius: 20px;
+    font-weight: 600;
+    font-size: 14px;
+}
+
+.status-text.charging {
+    background: #e8f5e9;
+    color: #2e7d32;
+}
+
+.status-text.discharging {
+    background: #ffebee;
+    color: #c62828;
+}
+
+.voltage-value {
+    font-family: "Consolas", "Monaco", monospace;
+    font-weight: 700;
+    color: #2a5298;
+    font-size: 17px;
+}
+
+.formulas {
+    display: flex;
+    justify-content: center;
+    gap: 35px;
+    flex-wrap: wrap;
+    padding-top: 20px;
+    border-top: 1px solid #e0e0e0;
+}
+
+.formula {
+    background: #f0f4ff;
+    padding: 12px 20px;
+    border-radius: 8px;
+    font-size: 14px;
+}
+
+.formula-title {
+    font-weight: 600;
+    color: #555;
+    margin-right: 8px;
+}
+
+.formula-content {
+    font-family: "Cambria", "Times New Roman", serif;
+    font-style: italic;
+    color: #1e3c72;
+    font-size: 15px;
+}
+
+.formula-content sub {
+    font-size: 0.7em;
+}
+
+.formula-content sup {
+    font-size: 0.7em;
+}
+
+@media (max-width: 900px) {
+    .main-content {
+        flex-direction: column;
+        align-items: center;
+    }
+}
